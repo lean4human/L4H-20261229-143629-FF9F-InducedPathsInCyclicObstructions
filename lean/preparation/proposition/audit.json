@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest q three yields the seven-vertex exclusion. At p one and p two the host has fewer than three q minus two vertices; at p three it has equal order but the cyclic adjacency prevents the host from being a path.",
+      "clause": "main",
+      "conclusion": "The negated injection with an adjacency equivalence excludes precisely the induced path on three q minus two vertices. A single allowed parameter pair with such an embedding refutes the universal conjecture.",
+      "definitions": "The host is Fin of q p minus two and the proposed path is Fin of three q minus two. Distinct host vertices are adjacent exactly at difference one, cyclic difference q p minus three, or remainder q minus one.",
+      "dependencies": "Only natural arithmetic, finite types and the Section 6.1 graph predicate are used in the statement. The known q three and source-reported q five cases provide motivation but do not prove the full quantified claim.",
+      "hypotheses": "All three parameter conditions guard the entire nonexistence claim. The let-bound difference lies inside both universal path indices and its positive guard rules out loops, without guarding only one side of the equivalence.",
+      "nonvacuity": "Odd integers at least three and positive p form an unbounded nonempty domain. Large p give hosts larger than the forbidden path, so the assertion is not discharged everywhere by a cardinality mismatch.",
+      "quantifiers": "Every natural q and p are quantified before the guards q at least three, remainder of q by two equal to one, and p at least one. Thus the statement covers exactly all positive odd integer parameters in the conjecture.",
+      "scope_and_credit": "Conjecture 6.7 belongs to Goedgebeur, Jooken, Okrasa, Rzążewski and Schaudt and appears in both the inspected 2024 first and 2026 second editions. Its historical conjecture form is preserved without claiming current global unresolved status.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd1f62603b137163d945ed92c6e2689ede70d0aaac08406e59031f88ed74d7f5",
+  "repository": "lean4human/L4H-20261229-143629-FF9F-InducedPathsInCyclicObstructions",
+  "reviewer_operation": "site-review-wEWCDSSxILcRyjrpAb_6FLnYF2fYiBzJ33pRfIfOwqQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 6.7 on PDF page 23 of https://arxiv.org/pdf/2404.11704v2 has exactly the odd-parameter, positive-size universal domain and forbidden path order encoded by the full Lean declaration. The first edition https://arxiv.org/pdf/2404.11704v1, dated 17 April 2024, contains the same conjecture, supporting the stated origin year; this is distinct from a present-day global openness certificate. English and Chinese statements and assumptions preserve the graph definition and induced adjacency. For p equal to one or two, the host has fewer vertices than the proposed path. For p equal to three it has the same order but contains its spanning cyclic edges, so it is not that path. These checks do not resolve all sizes. The singleton loop convention in the source does not affect this cardinality exclusion; the submission explicitly uses a simple graph. No later complete answer was established by the bounded searches. The complete canonical target, both publication languages, the source quote, inclusive parameter guards, graph definition, injection and both induced-adjacency directions were checked. The refreshed exact manuscript digest and unchanged exact Lean digest bind this audit to the assigned revision eight.",
+  "source_digest": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5",
+  "target_id": "proposition"
+}

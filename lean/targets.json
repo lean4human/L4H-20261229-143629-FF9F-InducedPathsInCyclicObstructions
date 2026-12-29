@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "27b6807684b4a99f6171c0d24a156514b5793ffbc0097db2989c941a8bb65717",
-      "source": {
-        "revision": "2c80776d576071393e993ed7fbfa3343a250b55c",
-        "path": "README.md",
-        "sha256": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5",
-        "authors": [
-          "Jan Goedgebeur",
-          "Jorik Jooken",
-          "Karolina Okrasa",
-          "Paweł Rzążewski",
-          "Oliver Schaudt"
-        ],
-        "locator": "PDF page 23, Section 6.4, Conjecture 6.7",
-        "prior_credit": "Jan Goedgebeur, Jorik Jooken, Karolina Okrasa, Paweł Rzążewski and Oliver Schaudt posed this conjecture in their April 2024 preprint and retained it in the second arXiv edition."
-      },
       "reading": {
         "en": {
           "statement": "For every odd integer $q \\ge 3$ and every integer $p \\ge 1$, the graph $G_{q,p}$ has no induced subgraph isomorphic to the path on $3q-2$ vertices.",
@@ -39,7 +23,47 @@
           "title": "循环障碍图的诱导路径上界猜想",
           "value": "核验这个命题可确定现有诱导路径上界能否统一减少一个顶点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The triangle parameter with size parameter one gives a single vertex with no edge. The lower-bound statement starts at the stated size threshold, inclusively.",
+        "correspondence": {
+          "conclusion": "The proposition describes an injective vertex map that both preserves and reflects adjacency. Its range induces the specified path.",
+          "correspondence": "The labels of the path graph represent its vertices in path order. An induced occurrence gives an embedding by following those labels, and an embedding gives the induced occurrence by taking its range.",
+          "definitions": "The sorted vertex pair has positive unsigned difference. Its three allowable adjacency conditions are a consecutive pair, a wraparound pair, and a difference congruent to one less than the odd parameter. This agrees with the neighbor shifts in Section 6.1.",
+          "hypotheses": "The quantifiers range over natural numbers with the lower bounds in the statement. The parity hypothesis is retained where the odd parameter varies.",
+          "reviewer": "site-review-wEWCDSSxILcRyjrpAb_6FLnYF2fYiBzJ33pRfIfOwqQ",
+          "scope": "The claim is universal over all admissible parameter pairs. One induced embedding in any such pair refutes it. The stated endpoints count vertices.",
+          "source_statement": "For every odd integer $q \\ge 3$ and every integer $p \\ge 1$, the graph $G_{q,p}$ has no induced subgraph isomorphic to the path on $3q-2$ vertices."
+        },
+        "dependencies": "The adjacency definition is from Section 6.1. The Lean proposition uses natural numbers and finite types.",
+        "domains": "Finite simple graphs on the interval of vertex labels and paths on the specified number of vertices.",
+        "evidence": {
+          "audit_sha256": "7bc7a706bab6ee1d9a54003563132c06069e3b24a2f6a7b51683b47434a4aeaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd1f62603b137163d945ed92c6e2689ede70d0aaac08406e59031f88ed74d7f5"
+        },
+        "nonvacuity": "The allowed parameter sets are nonempty. The path lengths are positive throughout the allowed domain, and the vertex count is unbounded as the size parameter increases.",
+        "preparer": "site-publication-2c80776d576071393e993ed7fbfa3343a250b55c",
+        "reviewer": "site-review-wEWCDSSxILcRyjrpAb_6FLnYF2fYiBzJ33pRfIfOwqQ",
+        "source_sha256": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5",
+        "target_digest": "27b6807684b4a99f6171c0d24a156514b5793ffbc0097db2989c941a8bb65717"
+      },
+      "source": {
+        "authors": [
+          "Jan Goedgebeur",
+          "Jorik Jooken",
+          "Karolina Okrasa",
+          "Paweł Rzążewski",
+          "Oliver Schaudt"
+        ],
+        "locator": "PDF page 23, Section 6.4, Conjecture 6.7",
+        "path": "README.md",
+        "prior_credit": "Jan Goedgebeur, Jorik Jooken, Karolina Okrasa, Paweł Rzążewski and Oliver Schaudt posed this conjecture in their April 2024 preprint and retained it in the second arXiv edition.",
+        "revision": "2c80776d576071393e993ed7fbfa3343a250b55c",
+        "sha256": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5"
+      },
+      "state": "ready",
+      "target_digest": "27b6807684b4a99f6171c0d24a156514b5793ffbc0097db2989c941a8bb65717"
     }
   }
 }
