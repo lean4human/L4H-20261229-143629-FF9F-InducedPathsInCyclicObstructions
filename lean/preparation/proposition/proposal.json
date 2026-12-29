@@ -1,0 +1,79 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q \\ge 3$ be odd. For every $p \\ge 1$, the graph $G_{q,p}$ is $P_{3q-2}$-free.",
+      "id": "main",
+      "lean_fragment": "∀ q p : Nat, 3 ≤ q → q % 2 = 1 → 1 ≤ p →\n  ¬ ∃ vertex : Fin (3 * q - 2) → Fin (q * p - 2),\n    (∀ i j, vertex i = vertex j → i = j) ∧\n      ∀ i j,\n        let d := max (vertex i).val (vertex j).val - min (vertex i).val (vertex j).val\n        (0 < d ∧ (d = 1 ∨ d + 1 = q * p - 2 ∨ d % q = q - 1)) ↔\n          i.val + 1 = j.val ∨ j.val + 1 = i.val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c80776d576071393e993ed7fbfa3343a250b55c",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture strengthens the known induced-path bound for all the parameters of the family.",
+      "credit": "Jan Goedgebeur, Jorik Jooken, Karolina Okrasa, Paweł Rzążewski and Oliver Schaudt posed this conjecture in their April 2024 preprint and retained it in the second arXiv edition.",
+      "motivation": "This section studies the possible lengths of induced paths in a family constructed for graph coloring obstructions.",
+      "statement": "For every odd integer $q \\ge 3$ and every integer $p \\ge 1$, the graph $G_{q,p}$ has no induced subgraph isomorphic to the path on $3q-2$ vertices.",
+      "title": "A sharper induced-path bound for the cyclic obstruction graphs"
+    },
+    "zh": {
+      "contribution": "独立核验这个命题可确定一般图族的诱导路径上界能否统一减小。",
+      "credit": "保留原文作者及原构造、既有证明的出处。",
+      "motivation": "本节研究一族染色障碍图能够包含多长的诱导路径。",
+      "statement": "对每个奇整数 $q \\ge 3$ 和每个整数 $p \\ge 1$，图 $G_{q,p}$ 都没有与含 $3q-2$ 个顶点的路径同构的诱导子图。",
+      "title": "循环障碍图的诱导路径上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261229-143629-FF9F-InducedPathsInCyclicObstructions",
+  "review_scope": {
+    "boundary_cases": "The triangle parameter with size parameter one gives a single vertex with no edge. The lower-bound statement starts at the stated size threshold, inclusively.",
+    "correspondence": {
+      "conclusion": "The proposition describes an injective vertex map that both preserves and reflects adjacency. Its range induces the specified path.",
+      "correspondence": "The labels of the path graph represent its vertices in path order. An induced occurrence gives an embedding by following those labels, and an embedding gives the induced occurrence by taking its range.",
+      "definitions": "The sorted vertex pair has positive unsigned difference. Its three allowable adjacency conditions are a consecutive pair, a wraparound pair, and a difference congruent to one less than the odd parameter. This agrees with the neighbor shifts in Section 6.1.",
+      "hypotheses": "The quantifiers range over natural numbers with the lower bounds in the statement. The parity hypothesis is retained where the odd parameter varies.",
+      "reviewer": "site-review-wEWCDSSxILcRyjrpAb_6FLnYF2fYiBzJ33pRfIfOwqQ",
+      "scope": "The claim is universal over all admissible parameter pairs. One induced embedding in any such pair refutes it. The stated endpoints count vertices.",
+      "source_statement": "For every odd integer $q \\ge 3$ and every integer $p \\ge 1$, the graph $G_{q,p}$ has no induced subgraph isomorphic to the path on $3q-2$ vertices."
+    },
+    "dependencies": "The adjacency definition is from Section 6.1. The Lean proposition uses natural numbers and finite types.",
+    "domains": "Finite simple graphs on the interval of vertex labels and paths on the specified number of vertices.",
+    "nonvacuity": "The allowed parameter sets are nonempty. The path lengths are positive throughout the allowed domain, and the vertex count is unbounded as the size parameter increases.",
+    "preparer": "site-publication-2c80776d576071393e993ed7fbfa3343a250b55c",
+    "reviewer": "site-review-wEWCDSSxILcRyjrpAb_6FLnYF2fYiBzJ33pRfIfOwqQ",
+    "source_sha256": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5",
+    "target_digest": "27b6807684b4a99f6171c0d24a156514b5793ffbc0097db2989c941a8bb65717"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jan Goedgebeur",
+      "Jorik Jooken",
+      "Karolina Okrasa",
+      "Paweł Rzążewski",
+      "Oliver Schaudt"
+    ],
+    "locator": "PDF page 23, Section 6.4, Conjecture 6.7",
+    "path": "README.md",
+    "prior_credit": "Jan Goedgebeur, Jorik Jooken, Karolina Okrasa, Paweł Rzążewski and Oliver Schaudt posed this conjecture in their April 2024 preprint and retained it in the second arXiv edition.",
+    "revision": "2c80776d576071393e993ed7fbfa3343a250b55c",
+    "sha256": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5"
+  },
+  "source_digest": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5",
+  "sources": {
+    "README.md": {
+      "sha256": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ q p : Nat, 3 ≤ q → q % 2 = 1 → 1 ≤ p →\n  ¬ ∃ vertex : Fin (3 * q - 2) → Fin (q * p - 2),\n    (∀ i j, vertex i = vertex j → i = j) ∧\n      ∀ i j,\n        let d := max (vertex i).val (vertex j).val - min (vertex i).val (vertex j).val\n        (0 < d ∧ (d = 1 ∨ d + 1 = q * p - 2 ∨ d % q = q - 1)) ↔\n          i.val + 1 = j.val ∨ j.val + 1 = i.val\n)\n",
+    "state": "preparing",
+    "target_digest": "27b6807684b4a99f6171c0d24a156514b5793ffbc0097db2989c941a8bb65717"
+  },
+  "target_id": "proposition"
+}
