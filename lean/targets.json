@@ -9,5 +9,37 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261229-143629-FF9F-InducedPathsInCyclicObstructions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "27b6807684b4a99f6171c0d24a156514b5793ffbc0097db2989c941a8bb65717",
+      "source": {
+        "revision": "2c80776d576071393e993ed7fbfa3343a250b55c",
+        "path": "README.md",
+        "sha256": "4297c9e4108603e77f05eb5462ee2654c7a2e2382e6c5502a679f411683502c5",
+        "authors": [
+          "Jan Goedgebeur",
+          "Jorik Jooken",
+          "Karolina Okrasa",
+          "Paweł Rzążewski",
+          "Oliver Schaudt"
+        ],
+        "locator": "PDF page 23, Section 6.4, Conjecture 6.7",
+        "prior_credit": "Jan Goedgebeur, Jorik Jooken, Karolina Okrasa, Paweł Rzążewski and Oliver Schaudt posed this conjecture in their April 2024 preprint and retained it in the second arXiv edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $q \\ge 3$ and every integer $p \\ge 1$, the graph $G_{q,p}$ has no induced subgraph isomorphic to the path on $3q-2$ vertices.",
+          "title": "A sharper induced-path bound for the cyclic obstruction graphs",
+          "value": "The conjecture strengthens the known induced-path bound for all the parameters of the family."
+        },
+        "zh": {
+          "statement": "对每个奇整数 $q \\ge 3$ 和每个整数 $p \\ge 1$，图 $G_{q,p}$ 都没有与含 $3q-2$ 个顶点的路径同构的诱导子图。",
+          "title": "循环障碍图的诱导路径上界猜想",
+          "value": "核验这个命题可确定现有诱导路径上界能否统一减少一个顶点。"
+        }
+      }
+    }
+  }
 }
