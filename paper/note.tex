@@ -1,0 +1,171 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A sharp induced path bound for the obstruction graphs of Goedgebeur et al.},pdfauthor={Zijing Xu, The Omega Institute},pdfsubject={Induced paths in cyclic obstruction graphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{A sharp induced path bound for the obstruction graphs of Goedgebeur et al.}
+\author{Zijing Xu
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture 6.7 of Goedgebeur et al. For odd \(q\geq 3\) and \(p\geq 1\), their graph \(G_{q,p}\) has no induced path on \(3q-2\) vertices. Sampling every third vertex of a hypothetical path gives an independent set with one vertex in each residue class. The adjacency rule then forces the labels of those vertices to increase strictly around the residue cycle. We also prove that the bound of \(3q-3\) vertices is attained exactly when \(p\geq2q+1\).
+\end{abstract}
+
+Write \(P_m\) for the path on \(m\) vertices. We use the graph from \cite[Section 6.1]{GJORS}. Its vertex set is \(\{0,\ldots,N-1\}\). Here \(N=qp-2\). For distinct vertices \(a,b\), adjacency means that \(b-a\) modulo \(N\) is one of \(1,-1\) or \(qj-1\) for \(1\leq j<p\). These shifts are closed under negation modulo \(N\), since \(N-(qj-1)=q(p-j)-1\).
+
+\begin{theorem}
+For \(q\geq 3\) and \(p\geq 1\), the graph given by this shift formula contains no induced \(P_{3q-2}\).
+\end{theorem}
+
+\begin{proof}
+Suppose that \(v_0,\ldots,v_{3q-3}\) is an induced path in that order. Then \(N\geq 3q-2\geq 7\). Each vertex has both cyclic neighbors, so the graph cannot itself be a path. Thus some vertex is outside the path. Translate all labels modulo \(N\) to put an omitted vertex at \(N-1\). After translation the labels used lie in \(\{0,\ldots,N-2\}\). For two such labels \(a<b\), the adjacency rule is
+\[
+b=a+1 \quad\text{or}\quad b-a\equiv q-1\pmod q .
+\]
+Indeed, the wrap edge of distance \(N-1\) has been excluded. Every positive distance at most \(N-2\) congruent to \(q-1\) is of the form \(qj-1\) with \(1\leq j<p\).
+
+Write \(r(a)=a\bmod q\). Each edge has a unique type \(\{s,s+1\}\) in the residue cycle modulo \(q\). For labels \(x,y\) with \(r(x)=s\) and \(r(y)=s+1\), the displayed rule gives
+\[
+x\sim y \quad\Longleftrightarrow\quad y\leq x+1.
+\]
+For \(y<x\) the distance is congruent to \(q-1\). For \(y>x\) the distance is congruent to \(1\), so adjacency requires \(y=x+1\).
+
+Two edges of the same type cannot form an induced matching. Write them as \(xy,x'y'\), with \(r(x)=r(x')=s\), and interchange the two edges so that \(x<x'\). The threshold gives \(y\leq x+1<x'+1\), so \(x'y\) is a third edge. Hence two path edges whose indices differ by at least three have different types, since the nearest endpoints across the two edges have path distance at least two. If two edges at index distance two have the same type, the intermediate edge joins two vertices in those same two classes and must have that type. All occurrences of a type therefore form one block of at most three edges.
+
+Consecutive distinct blocks share a residue at their junction. The graph on types in which two types are adjacent when they share a residue is a cycle of length \(q\), including for \(q=3\). Since no type repeats, the sequence of types proceeds in one direction around this cycle. Write \(r_0,\ldots,r_b\) for the corresponding successive residues, where block \(i\) has type \(\{r_i,r_{i+1}\}\) for \(0\leq i<b\). The intersection of an interior block with its preceding type is at one end of its type, and the intersection with its following type is at the other end. Thus each interior block has odd length.
+
+There are \(3q-3\) edges, so \(b\) is either \(q-1\) or \(q\). We show that the independent set of vertices at indices \(0,3,\ldots,3q-3\) meets every residue class.
+\begin{itemize}
+\item If \(b=q-1\), every block has length three. Sampling at those indices gives the two endpoints and all junctions, with residues \(r_0,\ldots,r_{q-1}\).
+\item If \(b=q\), the total deficit from making every block of length three is three. A deficit of one can occur only at an end block. It follows that one end block has length two, one other block has length one, and the rest have length three. Reverse the path if needed so that the first block has length two, and write \(h\) for the index of the length-one block. The first sampled vertex has residue \(r_1\). For \(1\leq i\leq q-1\), block \(i\) starts at vertex index \(3i-1-2\mathbf{1}_{h<i}\) with residue \(r_i\). The sample at index \(3i\) is an odd offset from that start, namely one if \(i\leq h\) and three otherwise. In each case the offset is within the block, with the block endpoint included. This sample has residue \(r_{i+1}\). Thus the sampled residues are \(r_1,\ldots,r_q\), again all residue classes.
+\end{itemize}
+Let \(x_s\) be the sampled label of residue \(s\). Since the sample is independent, the threshold implies \(x_{s+1}>x_s+1\) for every \(s\) modulo \(q\). Strict increase around the whole cycle is impossible.
+\end{proof}
+
+\begin{corollary}
+For odd \(q\geq 3\) and \(p\geq 2q+1\), the greatest number of vertices in an induced path of \(G_{q,p}\) is \(3q-3\).
+\end{corollary}
+
+\begin{proof}
+A longer induced path would contain an induced \(P_{3q-2}\). The lower bound is the explicit construction in \cite[Lemma 6.8]{GJORS}.
+\end{proof}
+
+\section{The first parameter attaining the bound}
+
+\begin{theorem}
+Let \(q\geq3\) be odd and \(p\geq1\). The graph \(G_{q,p}\) contains an induced \(P_{3q-3}\) if and only if \(p\geq2q+1\).
+\end{theorem}
+
+\begin{proof}
+Sufficiency is \cite[Lemma 6.8]{GJORS}. For necessity, apply the same cut and residue block argument to a path on \(3q-3\) vertices. A spanning path is excluded because \(N\geq3q-3\geq6\) and each vertex has both cyclic neighbors. The labels again range from \(0\) to \(N-2\). Reflect them in this interval if necessary, so that the residues \(r_i\) increase around the cycle. Reversing the path and reflecting the labels together exchanges the two endpoint blocks and preserves this convention.
+
+Use two kinds of directed steps on path vertices. A positive step goes to the next residue and joins nonconsecutive path positions. The label difference is congruent to \(1\) modulo \(q\) and exceeds \(1\), so the increase is at least \(q+1\). A backward step goes to the preceding residue along a path edge. The label decreases by at most \(1\). We construct a walk with \(2q-2\) positive steps and at most one backward step. Its total increase is at least
+\[
+(2q-2)(q+1)-1=2q^2-3.
+\]
+If \(p\leq2q\), the label span is at most \(qp-4\leq2q^2-4\), a contradiction.
+
+Number the blocks from zero, and let \(B_i\) count the path edges before block \(i\). Call its first vertex \(J_i\). A block of length three has vertices
+\[
+J_i,\ L_{i+1},\ R_i,\ J_{i+1}
+\]
+at consecutive positions starting at \(B_i\), with residues \(r_i,r_{i+1},r_i,r_{i+1}\). A block of length one joins \(J_i\) to \(J_{i+1}\). The even endpoint conventions are
+\[
+\begin{aligned}
+\text{first block:}&\quad J_0,M_0,J_1 &&\text{at } r_1,r_0,r_1,\\
+\text{last block }i:&\quad J_i,M_i,J_{i+1} &&\text{at } r_i,r_{i+1},r_i .
+\end{aligned}
+\]
+
+A range such as \(L_a\ldots L_b\) means all successive subscripts, with an empty range omitted. Within each range below, the transitions move by three positions and one residue. At a short interior block \(i\), the transitions \(L_i\to J_{i+1}\) and \(J_i\to R_{i+1}\) also move by three positions when both vertices occur in the displayed walk.
+
+There are \(3q-4\) edges. With \(q-1\) blocks the deficit relative to all lengths being three is one. Put the unique even block last. For this block write its midpoint as \(L_{q-1}\) and its last vertex as \(R_{q-2}\). Use the walk
+\[
+L_1\ldots L_{q-1}\to J_0\to J_1\to R_0\ldots R_{q-2}.
+\]
+Both transitions into \(J_0,J_1\) are positive. Only \(J_1\to R_0\) is backward, and the two ranges give \(q-2\) positive steps each.
+
+With \(q\) blocks the deficit is four. Length one contributes two and length two contributes one. A length-two block can occur only at an end. This leaves the following possibilities.
+\begin{enumerate}
+\item Both ends have length one. The walk is
+\[
+L_2\ldots L_{q-1}\to J_q\to J_1\ldots J_{q-1}\to J_0.
+\]
+The first join moves by three positions. Both joins across the path ends have position difference greater than one. All steps are positive, from unwrapped residue index \(2\) to \(2q\).
+
+\item One end and one interior block have length one. By symmetry put the short end first and let \(t\) be the interior index. Use
+\[
+L_2\ldots L_t\to J_{t+1}\ldots J_q\to J_1\ldots J_t
+ \to R_{t+1}\ldots R_{q-1}\to J_0.
+\]
+When \(t=1\), start at \(J_2\). The two joins across the path ends have position difference greater than one. All steps are positive, from index \(2\) to \(2q\).
+
+\item There are two short interior blocks \(s<t\), with both ends of length three. Use
+\[
+\begin{aligned}
+L_{s+2}\ldots L_t &\to J_{t+1}\ldots J_q\to L_1\ldots L_s\\
+ &\to J_{s+1}\ldots J_t\to R_{t+1}\ldots R_{q-1}\to J_0\ldots J_s.
+\end{aligned}
+\]
+When \(t=s+1\), start at \(J_{t+1}\). The joins \(J_q\to L_1\) and \(R_{q-1}\to J_0\) have position difference greater than one. All steps are positive, from index \(s+2\) to \(2q+s\).
+
+\item Both ends have length two and interior block \(t\) has length one. Let \(X=L_2\) if \(t>1\) and \(X=J_2\) if \(t=1\). Use
+\[
+\begin{aligned}
+L_{t+2}\ldots L_{q-1}&\to M_{q-1}\to J_0\to X\to J_1\ldots J_t\\
+ &\to R_{t+1}\ldots R_{q-2}\to J_q\to M_0\to R_1\ldots R_{t-1}.
+\end{aligned}
+\]
+If the first range is nonempty, its last vertex is three positions before \(M_{q-1}\). From \(M_{q-1}\) at position \(3q-5\), the next two positions are \(0\) and \(3\). The step \(X\to J_1\) goes backward from position \(3\) to position \(2\). If the middle \(R\) range is empty, \(J_t\to J_q\) moves by three positions. Otherwise its final vertex is three positions before \(J_q\). Next the walk moves from the last path position to position \(1\), then to position \(4\) if \(t>1\). All these joins except \(X\to J_1\) move to the next residue along a nonedge. The net residue advance is from index \(t+2\) to \(2q+t-1\), yielding \(2q-2\) positive steps and one backward step. At \(q=3\) the path positions in this walk are \(4,0,3,2,5,1\).
+\end{enumerate}
+In every case the walk forces the required span.
+\end{proof}
+
+The proof of Conjecture 6.7 was checked with Lean 4.35.0 and the pinned Mathlib environment against the frozen Lean4Human proposition. The
+\href{https://github.com/lean4human/L4H-20261229-143629-FF9F-InducedPathsInCyclicObstructions/blob/a90d584ee9e9676ff977c38530d84a05ff179736/lean/proofs/proposition/Solution.lean}{accepted Lean proof}
+contains the entry theorem and imports its helper modules. The
+\href{https://github.com/lean4human/L4H-20261229-143629-FFA0-LongInducedPathsInCyclicObstructions/issues/3\#issuecomment-8191260620}{parameter-threshold Lean proof}
+checks both directions in Lean 4.35.0. The necessity proof checks the five block profiles and the symmetry reductions. The sufficiency proof checks the source's three label formulas and all adjacency conditions. The standalone check uses the frozen sufficiency proposition body with a Core proof import. Its equivalence theorem uses only Lean's standard axioms.
+
+\section*{Author contributions}
+
+Zijing Xu initiated and directed the research through Lean4Human and its Codex agents. The resulting work proves the induced-path bound in Conjecture 6.7 and determines when the bound is attained. The Omega Institute contributed the research workflow used to specify the frozen proposition, develop the residue-block argument with the agents, and check the formal result. The same research and verification record supports both contribution descriptions. The original construction and conjecture are due to Goedgebeur, Jooken, Okrasa, Rz\k{a}\.zewski and Schaudt.
+
+\paragraph{License.} The original manuscript contribution is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\paragraph{Correspondence.} Zijing Xu is responsible for the presentation and for responding to questions and corrections through the Lean4Human topic. The original GitHub proof uses the submitter login ryanhumesg.
+
+\section*{Use of AI in the research}
+
+The participant directed the research through Lean4Human using Codex agents based on GPT-6 with the Lean4Human Auto skill version 2.20.5. The agents compared the published definitions with the frozen Lean target, developed the block argument and weighted walks, formalized the proof and checked the source construction. The coordinating agent integrated the resulting files, reran the formalizations and prepared this text. Mathesis checked the accepted Conjecture 6.7 proof against the pinned Lean and Mathlib environment.
+
+\begin{thebibliography}{1}
+\bibitem{GJORS}
+Jan Goedgebeur, Jorik Jooken, Karolina Okrasa, Pawe\l{} Rz\k{a}\.zewski, and Oliver Schaudt.
+\newblock Minimal obstructions to \(C_5\)-coloring in hereditary graph classes.
+\newblock \href{https://arxiv.org/pdf/2404.11704v2}{arXiv:2404.11704v2}, 2026.
+\end{thebibliography}
+\end{document}
